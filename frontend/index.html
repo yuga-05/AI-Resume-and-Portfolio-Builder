@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume & Portfolio Builder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <span>HireFlow</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="switchTab('import')">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>AI Fast Import</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('resume')">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Resume Wizard</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('coverletter')">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Cover Letter</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('portfolio')">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Portfolio Site</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>AI Resume Builder v2.0</p>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Left panel: Inputs/Controls -->
+            <div class="panel-left">
+                
+                <!-- TAB 1: AI FAST IMPORT -->
+                <section id="tab-import" class="tab-content active">
+                    <div class="tab-header">
+                        <h2>AI Fast Import</h2>
+                        <p>Paste your raw text profile, LinkedIn summary, or old resume. Our AI will automatically parse and fill out the builder details in seconds.</p>
+                    </div>
+                    
+                    <div class="import-box">
+                        <label for="raw-import-text" class="field-label">Paste background details here:</label>
+                        <textarea id="raw-import-text" placeholder="Example: I'm Sarah Jenkins, a CS senior at MIT. I have worked as a React Developer intern at Stripe where I improved load times by 20%. I know Python, JavaScript, React, and Node.js. I have a project called CodeCollab, which is a real-time editor..."></textarea>
+                        
+                        <button class="btn btn-primary btn-glow" onclick="parseRawText()">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>Parse & Auto-Fill Form</span>
+                        </button>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feat-card">
+                            <i class="fa-solid fa-bolt"></i>
+                            <h4>10-Second Setup</h4>
+                            <p>Generate a complete, structured portfolio from just a paragraph.</p>
+                        </div>
+                        <div class="feat-card">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <h4>ATS Optimization</h4>
+                            <p>Our algorithms clean formatting to ensure high ATS pass rates.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- TAB 2: RESUME WIZARD -->
+                <section id="tab-resume" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Resume Wizard</h2>
+                        <p>Fill out or edit your details. The live preview on the right will update instantly.</p>
+                    </div>
+                    
+                    <div class="wizard-accordion">
+                        
+                        <!-- Section: Personal Info -->
+                        <div class="accordion-item expanded" id="acc-personal">
+                            <div class="accordion-header" onclick="toggleAccordion('acc-personal')">
+                                <h3><i class="fa-solid fa-user"></i> Personal Details</h3>
+                                <i class="fa-solid fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-name">Full Name</label>
+                                        <input type="text" id="form-name" placeholder="John Doe" oninput="updateResumeData()">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-title">Professional Title</label>
+                                        <input type="text" id="form-title" placeholder="Software Engineering Student" oninput="updateResumeData()">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-email">Email</label>
+                                        <input type="email" id="form-email" placeholder="john.doe@example.com" oninput="updateResumeData()">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-phone">Phone</label>
+                                        <input type="text" id="form-phone" placeholder="+1 (555) 019-2834" oninput="updateResumeData()">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-location">Location</label>
+                                        <input type="text" id="form-location" placeholder="Boston, MA" oninput="updateResumeData()">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-website">Website</label>
+                                        <input type="text" id="form-website" placeholder="portfolio.com" oninput="updateResumeData()">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-linkedin">LinkedIn</label>
+                                        <input type="text" id="form-linkedin" placeholder="linkedin.com/in/johndoe" oninput="updateResumeData()">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="field-label" for="form-github">GitHub</label>
+                                        <input type="text" id="form-github" placeholder="github.com/johndoe" oninput="updateResumeData()">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-summary">Professional Summary</label>
+                                    <textarea id="form-summary" rows="3" placeholder="Describe your background and core strengths..." oninput="updateResumeData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: Education -->
+                        <div class="accordion-item" id="acc-education">
+                            <div class="accordion-header" onclick="toggleAccordion('acc-education')">
+                                <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                                <i class="fa-solid fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div id="education-list"></div>
+                                <button class="btn btn-secondary btn-sm" onclick="addEducationItem()">
+                                    <i class="fa-solid fa-plus"></i> Add Education
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: Experience -->
+                        <div class="accordion-item" id="acc-experience">
+                            <div class="accordion-header" onclick="toggleAccordion('acc-experience')">
+                                <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
+                                <i class="fa-solid fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div id="experience-list"></div>
+                                <button class="btn btn-secondary btn-sm" onclick="addExperienceItem()">
+                                    <i class="fa-solid fa-plus"></i> Add Experience
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: Projects -->
+                        <div class="accordion-item" id="acc-projects">
+                            <div class="accordion-header" onclick="toggleAccordion('acc-projects')">
+                                <h3><i class="fa-solid fa-code"></i> Projects</h3>
+                                <i class="fa-solid fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div id="projects-list"></div>
+                                <button class="btn btn-secondary btn-sm" onclick="addProjectItem()">
+                                    <i class="fa-solid fa-plus"></i> Add Project
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: Skills -->
+                        <div class="accordion-item" id="acc-skills">
+                            <div class="accordion-header" onclick="toggleAccordion('acc-skills')">
+                                <h3><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h3>
+                                <i class="fa-solid fa-chevron-down chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label class="field-label" for="form-skills-languages">Programming Languages (comma-separated)</label>
+                                    <input type="text" id="form-skills-languages" placeholder="Python, JavaScript, SQL" oninput="updateResumeData()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-skills-frameworks">Frameworks & Libraries (comma-separated)</label>
+                                    <input type="text" id="form-skills-frameworks" placeholder="React, FastAPI, Node.js" oninput="updateResumeData()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-skills-tools">Tools & Databases (comma-separated)</label>
+                                    <input type="text" id="form-skills-tools" placeholder="Git, PostgreSQL, Docker" oninput="updateResumeData()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-skills-soft">Soft Skills (comma-separated)</label>
+                                    <input type="text" id="form-skills-soft" placeholder="Teamwork, Problem Solving, Communication" oninput="updateResumeData()">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="margin-top: 30px; display: flex; gap: 15px;">
+                        <button class="btn btn-primary" onclick="polishResumeAI()">
+                            <i class="fa-solid fa-sparkles"></i> AI Polish Resume
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- TAB 3: COVER LETTER -->
+                <section id="tab-coverletter" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Cover Letter Writer</h2>
+                        <p>Paste the details of the job you are applying to. We will draft a cover letter matching your profile to the job constraints.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="field-label" for="cl-company">Company Name</label>
+                        <input type="text" id="cl-company" placeholder="e.g., Google">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="field-label" for="cl-tone">Tone of Voice</label>
+                        <select id="cl-tone">
+                            <option value="confident">Confident & Professional</option>
+                            <option value="enthusiastic">Enthusiastic & Passionate</option>
+                            <option value="formal">Traditional & Formal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="field-label" for="cl-jobdesc">Job Description / Requirements</label>
+                        <textarea id="cl-jobdesc" placeholder="Paste the job description or internship advertisement here..." style="min-height: 200px;"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-glow" onclick="generateCoverLetterAI()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Generate Custom Cover Letter</span>
+                    </button>
+                </section>
+                
+                <!-- TAB 4: PORTFOLIO SITE -->
+                <section id="tab-portfolio" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Portfolio Creator</h2>
+                        <p>Generate a fully-functional, responsive portfolio website populated with your data. Choose a design theme and download the code packaged as a ZIP archive.</p>
+                    </div>
+                    
+                    <div class="theme-selector-box">
+                        <label class="field-label">Choose Portfolio Theme:</label>
+                        <div class="theme-options">
+                            <div class="theme-option active" onclick="setPortfolioTheme('dark')" id="theme-opt-dark">
+                                <div class="theme-preview-dot dark-dot"></div>
+                                <span>Dark Space</span>
+                            </div>
+                            <div class="theme-option" onclick="setPortfolioTheme('glass')" id="theme-opt-glass">
+                                <div class="theme-preview-dot glass-dot"></div>
+                                <span>Glassmorphism</span>
+                            </div>
+                            <div class="theme-option" onclick="setPortfolioTheme('light')" id="theme-opt-light">
+                                <div class="theme-preview-dot light-dot"></div>
+                                <span>Clean Minimalist</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-actions">
+                        <button class="btn btn-primary btn-glow" style="width: 100%;" onclick="downloadPortfolioZip()">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Website Source (.ZIP)</span>
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 25px; padding: 15px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); font-size: 13px; line-height: 1.5; color: #9ca3af;">
+                        <i class="fa-solid fa-circle-info" style="color: #60a5fa; margin-right: 5px;"></i>
+                        <strong>What's inside the ZIP?</strong> The downloaded ZIP file is a self-contained web app including <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, and <code>data.js</code>. You can run it offline or publish it instantly on GitHub Pages.
+                    </div>
+                </section>
+                
+            </div>
+            
+            <!-- Right panel: Live Previews -->
+            <div class="panel-right">
+                <div class="preview-header">
+                    <div class="preview-title">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>Live Preview</span>
+                    </div>
+                    
+                    <!-- Dynamic Resume Controls (only visible when viewing Resume/Import tabs) -->
+                    <div class="resume-controls-row" id="resume-controls">
+                        <div class="template-selector">
+                            <label for="resume-template-select">Template:</label>
+                            <select id="resume-template-select" onchange="setResumeTemplate(this.value)">
+                                <option value="modern">Modern Minimalist</option>
+                                <option value="navy">Executive Navy</option>
+                                <option value="teal">Creative Teal</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-icon-only" title="Download PDF" onclick="downloadResumePDF()">
+                            <i class="fa-solid fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+
+                    <!-- Cover Letter Controls -->
+                    <div class="coverletter-controls-row hidden" id="coverletter-controls">
+                        <button class="btn btn-secondary btn-sm" onclick="copyCoverLetterText()">
+                            <i class="fa-solid fa-copy"></i> Copy Text
+                        </button>
+                    </div>
+
+                    <!-- Portfolio Controls -->
+                    <div class="portfolio-controls-row hidden" id="portfolio-controls">
+                        <span class="badge"><i class="fa-solid fa-circle-dot animate-pulse"></i> Live Demo</span>
+                    </div>
+                </div>
+                
+                <!-- Preview Body container -->
+                <div class="preview-body">
+                    
+                    <!-- Loading skeleton -->
+                    <div class="loading-overlay hidden" id="loading-spinner">
+                        <div class="loader-content">
+                            <div class="spinner"></div>
+                            <p id="loading-text">Generating Resume...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Pane for RESUME -->
+                    <div id="preview-resume-container" class="preview-pane-content">
+                        <!-- Weasyprint-like dynamic container -->
+                        <div id="resume-paper" class="resume-paper-theme-modern">
+                            <!-- Populated dynamically by script.js -->
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Pane for COVER LETTER -->
+                    <div id="preview-coverletter-container" class="preview-pane-content hidden">
+                        <div class="coverletter-paper">
+                            <div id="coverletter-output" class="markdown-body">
+                                <div class="empty-state">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <p>Fill out the job details and click "Generate Custom Cover Letter" to view it here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Pane for PORTFOLIO -->
+                    <div id="preview-portfolio-container" class="preview-pane-content hidden">
+                        <!-- We render the portfolio in an iframe with live HTML string injections -->
+                        <iframe id="portfolio-iframe" title="Portfolio Live Preview" src="about:blank"></iframe>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Alert / Toast Container -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Action Completed!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
